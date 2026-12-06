@@ -1,13 +1,14 @@
-/* Chaqar offline support.
+/* KP's Biblical History Explorer offline support.
+   (Cache names still start with chaqar-, the app's first name, so books saved for offline stay saved.)
    shell: the app itself, served from cache at once and refreshed in the background.
    data:  Bible texts, dictionary, interlinear. Static, so cache-first; kept for good.
    ext:   images and map tiles from other sites. Cache-first, trimmed to the newest MAX_EXT. */
-const V='v2';
+const V='v3';
 const SHELL='chaqar-shell-'+V, DATA='chaqar-data', EXT='chaqar-ext', MAX_EXT=900;
 const SHELL_FILES=['./','index.html','app.css','manifest.json','meta.js','icon.svg','icon-180.png','icon-192.png','icon-512.png',
  'vendor/maplibre-gl.css','vendor/maplibre-gl.js','vendor/astronomy.js','vendor/three.js',
  'js/core.js','js/issues.js','js/catalog.js','js/history.js','js/read.js','js/words.js','js/context.js','js/map.js','js/codes.js','js/sky.js',
- 'js/patterns.js','js/tree.js','js/tree3d.js','js/lineage-data.js','js/lineage.js','js/measure.js','js/library.js','js/offline.js',
+ 'js/patterns.js','js/tree.js','js/tree3d.js','js/lineage-data.js','js/lineage.js','js/measure.js','js/library.js','js/offline.js','js/guide.js',
  /* small data every tab needs */
  'data/hebmap.json','data/places.json','data/sky.json','data/succession.json','data/paintings.json','data/variants.json','data/manuscripts.json','data/tree3d.json','data/books.json','data/kjvwords.json'];
 
