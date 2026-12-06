@@ -110,8 +110,11 @@ const GV={'α':1,'β':2,'γ':3,'δ':4,'ε':5,'ϛ':6,'ϝ':6,'ζ':7,'η':8,'θ':9,
 const grkLetters=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^α-ωϛϝϙϟϡ]/g,'');
 const gemGrk=s=>{let t=0; for(const ch of grkLetters(s)) t+=GV[ch]||0; return t};
 
-function openAbout(){Sheet.open({title:'About Chaqar',render(el){el.innerHTML=`<div class="prose">
-<p><b>Chaqar</b> (<span class="heb">חקר</span>) is the Hebrew verb for searching a matter out to the bottom. "It is the glory of God to conceal a thing: but the honour of kings is to search out a matter" (Proverbs 25:2).</p>
+/* About and sources: shown as the last section of the Guide (js/guide.js) */
+function openAbout(){ if(typeof openGuide==='function') openGuide('about'); else Sheet.open({title:"About KP's Biblical History Explorer",render(el){el.innerHTML=aboutHTML()}}) }
+function aboutHTML(){return `<div class="prose">
+<p><b>KP's Biblical History Explorer.</b> KP is for Kepa. The name Kepa is the Basque form of Cephas: Kepha (<span class="heb">כֵּיפָא</span>), Aramaic for "stone" or "rock," the name Jesus gave Simon Peter (<a href="#" data-act="goref" data-ref="JHN.1.42">John 1:42</a>).</p>
+<p>It began as Chaqar (<span class="heb">חקר</span>), the Hebrew verb for searching a matter out to the bottom: "It is the glory of God to conceal a thing: but the honour of kings is to search out a matter" (Proverbs 25:2).</p>
 <p>A study tool that puts the texts, the places, the original words and the manuscripts side by side. Everything here is public domain or openly licensed. Nothing you write (notes, highlights, bookmarks) leaves this device.</p>
 <p><b>What it does not do:</b> it does not tell you what to believe. Where translators or manuscripts disagree, it shows you the evidence and the main readings.</p></div>
 <h3 class="sec" style="font-size:19px">Sources and credits</h3><div class="sub">
@@ -120,10 +123,15 @@ Word-by-word Hebrew and Greek, lexicon glosses and manuscript variant marks: STE
 Cross-references and place coordinates: OpenBible.info, CC BY 4.0.<br><br>
 Apocrypha, pseudepigrapha and early church texts: R. H. Charles (1913), the Ante-Nicene Fathers (1885–96) and other public-domain editions via scrollmapper. Gospels of Thomas, Mary, Philip, Judas and Truth: translated by Mark M. Mattison, dedicated to the public domain (gospels.net).<br><br>
 Images: Wikimedia Commons. Tap any image for its file page, author and license.<br><br>
-Satellite imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics). Terrain: Mapzen terrain tiles on AWS. Map engine: MapLibre GL.<br><br>Sky: positions from Astronomy Engine by Don Cross (MIT). Star catalog and constellation figures from d3-celestial by Olaf Frohn (BSD).<br><br>The Tree: people and family links from Theographic Bible Metadata by Robert Rouse and contributors, CC BY-SA 4.0. 3D engine: three.js (MIT).</div>`}})}
+Satellite imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics). Terrain: Mapzen terrain tiles on AWS. Map engine: MapLibre GL.<br><br>Sky: positions from Astronomy Engine by Don Cross (MIT). Star catalog and constellation figures from d3-celestial by Olaf Frohn (BSD).<br><br>First readers (dates, audiences and settings) and the 1611 English notes: written for this app from standard Bible handbooks and word books. Dates are approximate and traditional and critical views are both given. Word use through time and words heard alongside: computed from the STEPBible word-by-word data.<br><br>The Tree: people and family links from Theographic Bible Metadata by Robert Rouse and contributors, CC BY-SA 4.0. 3D engine: three.js (MIT).</div>`}
 
 function boot(){
   if(Store.get('vellum',false)){document.documentElement.classList.add('vellum'); $('meta[name=theme-color]').content='#f1e8d5'}
   document.documentElement.style.setProperty('--fs',Store.get('fs',19)+'px');
   renderRead();
 }
+/* fade the edges of a sub-tab row when some tabs are scrolled out of sight */
+function segFade(s){const l=s.scrollLeft>4, r=s.scrollLeft+s.clientWidth<s.scrollWidth-4; s.classList.toggle('more-l',l); s.classList.toggle('more-r',r)}
+let _sf=0; const segFadeAll=()=>{if(_sf) return; _sf=requestAnimationFrame(()=>{_sf=0; $$('.seg').forEach(segFade)})};
+document.addEventListener('scroll',e=>{const t=e.target; if(t.classList&&t.classList.contains('seg')) segFade(t)},true);
+new MutationObserver(segFadeAll).observe(document.body,{childList:true,subtree:true}); addEventListener('resize',segFadeAll);
