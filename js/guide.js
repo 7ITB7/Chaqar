@@ -149,7 +149,7 @@ function openGuide(at){
   const t=$('#toast'); if(t&&/^New: tap Guide/.test(t.textContent)) t.classList.remove('on');
   GU.at=at||null;
   Sheet.open({title:'Guide',full:true,render(el){
-    el.innerHTML=`<p class="g-lead">Every tab and tool in KP’s History Explorer, in plain words. Tap a section to open it. <b style="color:var(--gold);font-weight:500">Open ›</b> takes you straight to that tool.</p>
+    el.innerHTML=`<p class="g-lead">Every tab and tool in KP’s Biblical History Explorer, in plain words. Tap a section to open it. <b style="color:var(--gold);font-weight:500">Open ›</b> takes you straight to that tool.</p>
     <input class="inp g-find" type="search" placeholder="Find a tool: eclipse, Goliath, gematria…" data-inp="gfind" autocomplete="off" enterkeyhint="search" aria-label="Find a tool">
     <div class="g-start"><span class="lbl">Start here</span><ol>
       <li><b>Eight tabs, one Bible.</b> The bar along the bottom switches between Read, Map, Tree, Words, Codes, Sky, Measure and Library.</li>

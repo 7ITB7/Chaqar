@@ -111,9 +111,9 @@ const grkLetters=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCas
 const gemGrk=s=>{let t=0; for(const ch of grkLetters(s)) t+=GV[ch]||0; return t};
 
 /* About and sources: shown as the last section of the Guide (js/guide.js) */
-function openAbout(){ if(typeof openGuide==='function') openGuide('about'); else Sheet.open({title:"About KP's History Explorer",render(el){el.innerHTML=aboutHTML()}}) }
+function openAbout(){ if(typeof openGuide==='function') openGuide('about'); else Sheet.open({title:"About KP's Biblical History Explorer",render(el){el.innerHTML=aboutHTML()}}) }
 function aboutHTML(){return `<div class="prose">
-<p><b>KP's History Explorer.</b> KP is for Kepa. The name Kepa is the Basque form of Cephas: Kepha (<span class="heb">כֵּיפָא</span>), Aramaic for "stone" or "rock," the name Jesus gave Simon Peter (<a href="#" data-act="goref" data-ref="JHN.1.42">John 1:42</a>).</p>
+<p><b>KP's Biblical History Explorer.</b> KP is for Kepa. The name Kepa is the Basque form of Cephas: Kepha (<span class="heb">כֵּיפָא</span>), Aramaic for "stone" or "rock," the name Jesus gave Simon Peter (<a href="#" data-act="goref" data-ref="JHN.1.42">John 1:42</a>).</p>
 <p>It began as Chaqar (<span class="heb">חקר</span>), the Hebrew verb for searching a matter out to the bottom: "It is the glory of God to conceal a thing: but the honour of kings is to search out a matter" (Proverbs 25:2).</p>
 <p>A study tool that puts the texts, the places, the original words and the manuscripts side by side. Everything here is public domain or openly licensed. Nothing you write (notes, highlights, bookmarks) leaves this device.</p>
 <p><b>What it does not do:</b> it does not tell you what to believe. Where translators or manuscripts disagree, it shows you the evidence and the main readings.</p></div>

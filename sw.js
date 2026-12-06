@@ -1,4 +1,4 @@
-/* KP's History Explorer offline support.
+/* KP's Biblical History Explorer offline support.
    (Cache names still start with chaqar-, the app's first name, so books saved for offline stay saved.)
    shell: the app itself, served from cache at once and refreshed in the background.
    data:  Bible texts, dictionary, interlinear. Static, so cache-first; kept for good.

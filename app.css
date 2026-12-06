@@ -428,7 +428,7 @@ details.era .chips{margin-bottom:10px}
 #top .mark{display:flex;align-items:center;gap:9px;min-width:0;overflow:hidden;letter-spacing:0;font-size:21px;line-height:1}
 #top .mark .kp{letter-spacing:.07em;color:var(--ink)}
 #top .mark .kp b{font-size:inherit;vertical-align:0;margin:0}
-#top .mark .mk2{font-family:var(--sans);font-size:8.5px;line-height:1.3;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);padding-left:9px;border-left:1px solid var(--line)}
+#top .mark .mk2{font-family:var(--sans);font-size:8px;line-height:1.22;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);padding-left:9px;border-left:1px solid var(--line)}
 #top .gbtn{flex:none;width:auto;height:30px;margin-left:6px;padding:0 11px 0 5px;border:1px solid var(--gold);border-radius:15px;display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-size:12.5px;font-weight:600;letter-spacing:.04em}
 #top .gbtn .q{width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--bg);display:grid;place-items:center;font:700 12.5px/1 var(--serif)}
 #top .gbtn.new{animation:gpulse 1.9s ease-out infinite}
